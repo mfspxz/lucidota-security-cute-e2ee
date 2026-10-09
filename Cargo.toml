@@ -1,0 +1,15 @@
+[package]
+name = "cute-e2ee"
+version = "0.1.0"
+edition = "2021"
+description = "sec-001: E2EE library — X25519 + ChaCha20-Poly1305 sealed boxes, audited primitives only"
+
+[dependencies]
+chacha20poly1305 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+blake3 = "1"
+zeroize = { version = "1", features = ["derive"] }
+rand_core = "0.6"
+getrandom = "0.2"
+base64 = "0.22"
+thiserror = "1"
