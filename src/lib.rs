@@ -27,6 +27,8 @@ use thiserror::Error;
 use x25519_dalek::{EphemeralSecret, PublicKey as XPublic, StaticSecret};
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
+pub mod organelle;
+
 const SEAL_VERSION: u8 = 0x01;
 const SYM_VERSION: u8 = 0x02;
 const KDF_DOMAIN_SEAL: &[u8] = b"cute-e2ee-seal-v1";
