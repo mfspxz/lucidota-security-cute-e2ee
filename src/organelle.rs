@@ -213,7 +213,7 @@ mod tests {
                 &ctx,
                 "ce",
                 "seal_box",
-                serde_json::json!({"recipient_pub_b64": kg["public_key_b64"], "plaintext_b64": pt_b64}),
+                serde_json::json!({"recipient_pub_b64": kg.output["public_key_b64"], "plaintext_b64": pt_b64}),
             )
             .expect("seal_box");
         let opened = host
@@ -221,10 +221,10 @@ mod tests {
                 &ctx,
                 "ce",
                 "open_box",
-                serde_json::json!({"secret_key_b64": kg["secret_key_b64"], "sealed_b64": sealed["sealed_b64"]}),
+                serde_json::json!({"secret_key_b64": kg.output["secret_key_b64"], "sealed_b64": sealed.output["sealed_b64"]}),
             )
             .expect("open_box");
-        assert_eq!(opened["plaintext_b64"], serde_json::json!(pt_b64));
+        assert_eq!(opened.output["plaintext_b64"], serde_json::json!(pt_b64));
 
         // wrong key -> clean failure, still receipted
         let other = host.call(&ctx, "ce", "keygen", serde_json::json!({})).expect("keygen 2");
@@ -233,7 +233,7 @@ mod tests {
                 &ctx,
                 "ce",
                 "open_box",
-                serde_json::json!({"secret_key_b64": other["secret_key_b64"], "sealed_b64": sealed["sealed_b64"]}),
+                serde_json::json!({"secret_key_b64": other.output["secret_key_b64"], "sealed_b64": sealed.output["sealed_b64"]}),
             )
             .is_err());
 
@@ -247,10 +247,10 @@ mod tests {
                 &ctx,
                 "ce",
                 "secretbox_open",
-                serde_json::json!({"key_b64": key_b64, "sealed_b64": sym_sealed["sealed_b64"]}),
+                serde_json::json!({"key_b64": key_b64, "sealed_b64": sym_sealed.output["sealed_b64"]}),
             )
             .expect("secretbox_open");
-        assert_eq!(sym_opened["plaintext_b64"], serde_json::json!(pt_b64));
+        assert_eq!(sym_opened.output["plaintext_b64"], serde_json::json!(pt_b64));
 
         // deterministic hash
         let h1 = host
@@ -259,8 +259,8 @@ mod tests {
         let h2 = host
             .call(&ctx, "ce", "hash_hex", serde_json::json!({"data_b64": pt_b64}))
             .expect("hash_hex");
-        assert_eq!(h1["hash_hex"], h2["hash_hex"]);
-        assert_eq!(h1["hash_hex"].as_str().unwrap().len(), 64);
+        assert_eq!(h1.output["hash_hex"], h2.output["hash_hex"]);
+        assert_eq!(h1.output["hash_hex"].as_str().unwrap().len(), 64);
 
         // standalone fingerprint matches the keygen-reported one
         let fp = host
@@ -268,10 +268,10 @@ mod tests {
                 &ctx,
                 "ce",
                 "fingerprint",
-                serde_json::json!({"public_key_b64": kg["public_key_b64"]}),
+                serde_json::json!({"public_key_b64": kg.output["public_key_b64"]}),
             )
             .expect("fingerprint");
-        assert_eq!(fp["fingerprint"], kg["fingerprint"]);
+        assert_eq!(fp.output["fingerprint"], kg.output["fingerprint"]);
         assert!(host
             .call(&ctx, "ce", "fingerprint", serde_json::json!({"public_key_b64": "!!!"}))
             .is_err());
