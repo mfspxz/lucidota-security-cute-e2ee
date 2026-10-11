@@ -64,3 +64,14 @@ None. No standing findings.
 
 ## Re-attack wave, lane 2 (2026-10-10)
 Mutated re-attack (redteam/tests/reattack_wave2.rs): A1 cross-protocol 12/12 rejected (0/1/4096B, both directions, version lies); A2 key-confusion 20/20 rejected (10 asym + 10 sym); A3 bit-flip 0/81 decrypted (8 masks + double-bit, 9 regions); A4 version-lie 11/11 rejected; A14 malformed keys 10/10 rejected. All HELD — promote toward class closure.
+
+## BRUTAL-AUDIT ROLLOUT ROUND 2 — LANE 1 (2026-10-10)
+
+**Scope:** resolve organelle-host/hmac build collision + CallOk API fallout.
+**Pin strategy:** hmac 0.12.1 estate-wide — see `~/workspace/dogfood/audit/rollout/HMAC-PIN-STRATEGY.md`.
+
+**This repo:**
+- Commit(s): ddd6c50
+- Tests: 16/16
+- Change: CallOk API: X[".."] => X.output[".."].
+- Method: mechanical, test-only, zero behavior change. Selective staging; lane WIP (if any) left untouched.
